@@ -27,8 +27,13 @@ const config = {
   PORT: int('PORT', 8000),
   SECRET_KEY: process.env.SECRET_KEY || DEFAULT_SECRET,
   USING_DEFAULT_SECRET: !process.env.SECRET_KEY || process.env.SECRET_KEY === DEFAULT_SECRET,
-  ALLOWED_HOSTS: list('ALLOWED_HOSTS', 'localhost,127.0.0.1,.vercel.app'),
-  CORS_ALLOWED_ORIGINS: list('CORS_ALLOWED_ORIGINS', 'http://localhost:5173'),
+  // Keep Vercel hosts and the production frontend allowed even when deployment env vars
+  // provide additional values (or still contain an older list).
+  ALLOWED_HOSTS: [...new Set([...list('ALLOWED_HOSTS', 'localhost,127.0.0.1'), '.vercel.app'])],
+  CORS_ALLOWED_ORIGINS: [...new Set([
+    ...list('CORS_ALLOWED_ORIGINS', 'http://localhost:5173'),
+    'https://rajmala-infotech.vercel.app',
+  ])],
   TRUST_PROXY: process.env.TRUST_PROXY ?? '1',
 
   MONGODB_URI: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/rajmala',

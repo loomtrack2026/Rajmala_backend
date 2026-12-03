@@ -27,6 +27,10 @@ function createApp() {
   const tp = String(config.TRUST_PROXY);
   app.set('trust proxy', /^\d+$/.test(tp) ? (Number(tp) > 0 ? Number(tp) : false) : (tp === 'true' ? true : tp === 'false' ? false : tp));
 
+  // Apply CORS before host validation and redirects so browser clients can read error responses
+  // and preflight requests are answered without being rejected by later middleware.
+  app.use(cors({ origin: config.CORS_ALLOWED_ORIGINS, credentials: true, maxAge: 86400 }));
+
   // Django ALLOWED_HOSTS equivalent
   app.use((req, res, next) => {
     if (!hostAllowed(req.get('host'), config.ALLOWED_HOSTS)) return next(new ApiError(400, 'Invalid host header.'));
@@ -46,8 +50,6 @@ function createApp() {
       ? { maxAge: config.SECURE_HSTS_SECONDS, includeSubDomains: config.SECURE_HSTS_INCLUDE_SUBDOMAINS, preload: config.SECURE_HSTS_PRELOAD }
       : false,
   }));
-  app.use(cors({ origin: config.CORS_ALLOWED_ORIGINS, credentials: true, maxAge: 86400 }));
-
   app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
   // Local media is served by the app only in development (production uses Cloudinary).
