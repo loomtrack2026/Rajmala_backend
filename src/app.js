@@ -50,6 +50,7 @@ function createApp() {
       ? { maxAge: config.SECURE_HSTS_SECONDS, includeSubDomains: config.SECURE_HSTS_INCLUDE_SUBDOMAINS, preload: config.SECURE_HSTS_PRELOAD }
       : false,
   }));
+  app.get('/', (req, res) => res.json({ status: 'ok', service: 'rajmala-backend' }));
   app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
   // Local media is served by the app only in development (production uses Cloudinary).
