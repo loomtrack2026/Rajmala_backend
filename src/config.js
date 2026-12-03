@@ -27,7 +27,7 @@ const config = {
   PORT: int('PORT', 8000),
   SECRET_KEY: process.env.SECRET_KEY || DEFAULT_SECRET,
   USING_DEFAULT_SECRET: !process.env.SECRET_KEY || process.env.SECRET_KEY === DEFAULT_SECRET,
-  ALLOWED_HOSTS: list('ALLOWED_HOSTS', 'localhost,127.0.0.1'),
+  ALLOWED_HOSTS: list('ALLOWED_HOSTS', 'localhost,127.0.0.1,.vercel.app'),
   CORS_ALLOWED_ORIGINS: list('CORS_ALLOWED_ORIGINS', 'http://localhost:5173'),
   TRUST_PROXY: process.env.TRUST_PROXY ?? '1',
 
